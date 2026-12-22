@@ -967,7 +967,7 @@ class WebServer {
 
             req.pipe(writeStream);
 
-            req.on("end", () => {
+            writeStream.on("finish", () => {
 
                 console.log(
                     `File temporarily stored: ${fileName}`
@@ -982,6 +982,24 @@ class WebServer {
                     fileName: fileName,
                     transferId: transferId,
                     filePath: filePath
+                }));
+            });
+
+            writeStream.on("error", (error) => {
+
+                console.error(
+                    "File write error:",
+                    error.message
+                );
+
+                writeStream.destroy();
+
+                res.writeHead(500, {
+                    "Content-Type": "application/json"
+                });
+
+                res.end(JSON.stringify({
+                    success: false
                 }));
             });
 
