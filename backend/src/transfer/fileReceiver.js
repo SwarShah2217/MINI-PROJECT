@@ -326,7 +326,7 @@ class FileReceiver {
             if (transferCompleted) {
                 return;
             }
-/*
+
             if (
                 receivedBytes +
                 chunkData.length >
@@ -340,7 +340,6 @@ class FileReceiver {
                 socket.destroy();
                 return;
             }
-*/
 
             let dataToVerify =
                 chunkData;
